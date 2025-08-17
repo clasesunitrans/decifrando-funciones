@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía de Funciones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configuración de MathJax para reconocer $ y $$ como delimitadores
+        // y asegurar que procese el documento una vez cargado
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <!-- Script de MathJax para renderizar ecuaciones LaTeX (sin async) -->
+    <script type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #c3dac3; /* Un gris azulado claro para el fondo */
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* Esquinas más redondeadas */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        .header-gradient {
+            background: linear-gradient(to right, #6EE7B7, #3B82F6); /* Verde azulado a azul vibrante */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-title {
+            font-size: 1.75rem; /* Tamaño de fuente más grande */
+            font-weight: 700;
+            color: #1A202C; /* Color oscuro para el título */
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .subsection-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #4A5568;
+            margin-bottom: 0.75rem;
+        }
+        .text-content {
+            font-size: 1rem;
+            color: #2D3748;
+            line-height: 1.6;
+        }
+        .emoji {
+            font-size: 2.5rem; /* Emojis más grandes */
+            margin-bottom: 0.75rem;
+            text-align: center;
+            display: block;
+        }
+        .example-box {
+            background-color: #edf2f7; /* Gris claro para los ejemplos */
+            border-left: 5px solid #6EE7B7; /* Borde de color para resaltar */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace; /* Fuente monoespaciada para código/ejemplos */
+            color: #2D3748;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto">
+         <span class="emoji">🧩</span>  
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-center mb-8 header-gradient">
+            ¡🤔 Decifrando las Funciones 💡!
+        </h1>
+        <span class="emoji">📚</span>
+         <h1 class="text-4xl sm:text-5xl font-extrabold text-center mb-8 header-gradient">
+            ¡💡 Tu Guía Universitaria 🎓!
+        </h1>
+        <!-- ¿Qué es una Función? -->
+        <div class="card">
+            <span class="emoji">🤔</span>
+            <h2 class="section-title">¿Qué es una Función?</h2>
+            <p class="text-content mb-4">Imagina una función como una máquina especial 🤖 que toma un valor de "entrada" (tu $x$), hace algo con él, ¡y siempre te da un único valor de "salida" (tu $y$)! Cada entrada tiene una y solo una salida. ¡Sin trampas! 😉</p>
+            <div class="example-box">
+                <p>Matemáticamente: $f: A \to B$</p>
+                <p>Donde $A$ es el conjunto de entradas y $B$ es el conjunto de posibles salidas.</p>
+            </div>
+        </div>
+
+        <!-- Dominio -->
+        <div class="card">
+            <span class="emoji">🗺️</span>
+            <h2 class="section-title">El Dominio: ¿Qué puedes "meter" en la función?</h2>
+            <p class="text-content">El <strong>dominio</strong> es como la lista de ingredientes permitidos para tu máquina. Son todos los valores de $x$ que puedes usar sin que la función "explote" o te dé un error. 🚫</p>
+            <div class="example-box">
+                <p>Para $f(x) = \frac{1}{x}$, el dominio es todos los números reales excepto el $0$.</p>
+                <p>Así que: $\{x \in \mathbb{R} \mid x \neq 0\}$ (Notación de Conjuntos) o $(-\infty, 0) \cup (0, \infty)$ (Notación de Intervalos</p>
+            </div>
+        </div>
+
+        <!-- Restricciones Comunes -->
+        <div class="card">
+            <span class="emoji">🛑</span>
+            <h2 class="section-title">¡Ojo con las Restricciones!</h2>
+            <p class="text-content">Aquí es donde tu función te pone límites. Si ignoras estas reglas, ¡obtendrás un error! 🚨</p>
+
+            <div class="mb-4">
+                <h3 class="subsection-title">🚫 Denominadores (¡No dividas por cero!)</h3>
+                <p class="text-content mb-2">Si tienes una fracción, el numerito de abajo (el denominador) ¡JAMÁS puede ser cero! 🙅‍♀️</p>
+                <div class="example-box">
+                    <p>Si $f(x) = \frac{5}{x-3}$, entonces $x-3 \neq 0 \implies x \neq 3$.</p>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h3 class="subsection-title">🌳 Raíces Cuadradas (¡No números negativos adentro!)</h3>
+                <p class="text-content mb-2">Lo que está dentro de una raíz cuadrada (o cualquier raíz par como $\sqrt[4]{}$) ¡siempre debe ser positivo o cero! 🥳</p>
+                <div class="example-box">
+                    <p>Si $f(x) = \sqrt{x+1}$, entonces $x+1 \geq 0 \implies x \geq -1$.</p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="subsection-title">🌲 Logaritmos (¡Solo números positivos!)</h3>
+                <p class="text-content mb-2">Lo que está dentro de un logaritmo (su "argumento") ¡siempre debe ser estrictamente mayor que cero! 🤩</p>
+                <div class="example-box">
+                    <p>Si $f(x) = \log(x-5)$, entonces $x-5 > 0 \implies x > 5$.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Codominio -->
+        <div class="card">
+            <span class="emoji">🎯</span>
+            <h2 class="section-title">El Codominio: ¿Dónde podrían caer las respuestas?</h2>
+            <p class="text-content">El <strong>codominio</strong> es el "universo" de todas las respuestas posibles que tu función *podría* dar. Es un conjunto general que incluye al rango. ¡Piensa en él como un gran contenedor! 📦</p>
+            <div class="example-box">
+                <p>Para la mayoría de las funciones que verás, el codominio es simplemente todos los números reales ($\mathbb{R}$).</p>
+            </div>
+        </div>
+
+        <!-- Rango -->
+        <div class="card">
+            <span class="emoji">🌈</span>
+            <h2 class="section-title">El Rango: ¿Qué respuestas "salen" realmente?</h2>
+            <p class="text-content">El <strong>rango</strong> (o imagen) es el conjunto REAL de todas las respuestas ($y$) que tu función puede producir, después de aplicar todas las entradas de su dominio. Es un subconjunto del codominio. ¡Son los resultados que de verdad obtienes! ✅</p>
+            <div class="example-box">
+                <p>Para $f(x) = x^2$, el rango es $[0, \infty)$ (todos los números reales mayores o iguales a cero).</p>
+                <p>Para $f(x) = \frac{1}{x}$, el rango es todos los números reales excepto el $0$.</p>
+                <p>Así que: $\{y \in \mathbb{R} \mid y \neq 0\}$ o $(-\infty, 0) \cup (0, \infty)$</p>
+            </div>
+        </div>
+
+        <p class="text-center text-lg text-gray-700 mt-8">
+            ¡Con estos datos, serás un crack en el análisis de funciones! 💪 <br> ¿Listo para hacer los ejercicios? ¡Date! ✨
+        </p>
+         <p class="text-center text-lg text-gray-700 mt-8">
+            © 2025 Prof. Felipe Martínez. Todos los derechos reservados.
+            Matemática Activa.
+        </p>
+
+    </div>
+</body>
+</html>
